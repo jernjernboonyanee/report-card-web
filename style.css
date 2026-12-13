@@ -1,0 +1,41 @@
+body {
+  background-color: rgb(2, 2, 38);
+  color: white;
+}
+
+img.SWB-logo {
+  border-radius: 50%;
+  max-width: 200 px;
+  max-height: 200px;
+  margin-left: 20px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: row;
+  max-width: 700px;
+  padding: 50px;
+}
+
+.intro h1 {
+  text-align: center;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.info {
+  margin-left: 20px;
+  max-width: 600px;
+
+  text-align: center;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.size-table {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
