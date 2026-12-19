@@ -1,15 +1,14 @@
-
 // ================= GET HTML ELEMENTS =================
 
 const orderForm = document.getElementById("orderForm");
 
 const orderSection = document.getElementById("order");
 
-const orderStatusInputs =
-    document.querySelectorAll('input[name="order_status"]');
+const orderStatusInputs = document.querySelectorAll(
+  'input[name="order_status"]',
+);
 
-const paymentInputs =
-    document.querySelectorAll('input[name="payment_method"]');
+const paymentInputs = document.querySelectorAll('input[name="payment_method"]');
 
 const qrSection = document.getElementById("qrSection");
 
@@ -29,244 +28,197 @@ const colorSection = document.getElementById("colorSection");
 
 const colorInputs = document.querySelectorAll('inpt[name="preferred_color]');
 
-
 // ================= PRICE DATA =================
 
 // Replace these prices with actual prices later.
 
 const shirtPrices = {
-    S: 0,
-    M: 0,
-    L: 0,
-    XL: 0
+  S: 0,
+  M: 0,
+  L: 0,
+  XL: 0,
 };
-
 
 // ================= ORDER STATUS =================
 
-orderStatusInputs.forEach(input => {
+orderStatusInputs.forEach((input) => {
+  input.addEventListener("change", function () {
+    if (this.value === "reserve") {
+      // Show order sections
+      orderSection.hidden = false;
+      colorSection.hidden = false;
 
-    input.addEventListener("change", function () {
+      // Enable and require color selection
+      colorInputs.forEach((color) => {
+        color.disabled = false;
+        color.required = true;
+      });
+    } else if (this.value === "non_reserve") {
+      // Hide order sections
+      orderSection.hidden = true;
+      colorSection.hidden = true;
 
-        if (this.value === "reserve") {
+      // Clear and disable color selection
+      colorInputs.forEach((color) => {
+        color.checked = false;
+        color.disabled = true;
+        color.required = false;
+      });
 
-            // Show order sections
-            orderSection.hidden = false;
-            colorSection.hidden = false;
+      // Clear payment method
+      paymentInputs.forEach((payment) => {
+        payment.checked = false;
+      });
 
-            // Enable and require color selection
-            colorInputs.forEach(color => {
-                color.disabled = false;
-                color.required = true;
-            });
+      // Reset order details
+      sizeInput.value = "";
+      quantityInput.value = 1;
 
-        } else if (this.value === "non_reserve") {
+      paymentSlip.value = "";
+      teacherName.value = "";
 
-            // Hide order sections
-            orderSection.hidden = true;
-            colorSection.hidden = true;
+      clearSlipPreview();
 
-            // Clear and disable color selection
-            colorInputs.forEach(color => {
-                color.checked = false;
-                color.disabled = true;
-                color.required = false;
-            });
+      // Hide payment sections
+      qrSection.hidden = true;
+      slipSection.hidden = true;
+      cashSection.hidden = true;
 
-            // Clear payment method
-            paymentInputs.forEach(payment => {
-                payment.checked = false;
-            });
+      // Reset required fields
+      paymentSlip.required = false;
+      teacherName.required = false;
+    }
 
-            // Reset order details
-            sizeInput.value = "";
-            quantityInput.value = 1;
-
-            paymentSlip.value = "";
-            teacherName.value = "";
-
-            clearSlipPreview();
-
-            // Hide payment sections
-            qrSection.hidden = true;
-            slipSection.hidden = true;
-            cashSection.hidden = true;
-
-            // Reset required fields
-            paymentSlip.required = false;
-            teacherName.required = false;
-
-        }
-
-        updateSummary();
-
-    });
-
+    updateSummary();
+  });
 });
 
 // Set the correct initial state when the page loads
 const initialStatus = document.querySelector(
-    'input[name="order_status"]:checked'
+  'input[name="order_status"]:checked',
 );
 
 if (initialStatus) {
-    initialStatus.dispatchEvent(new Event("change"));
+  initialStatus.dispatchEvent(new Event("change"));
 }
-
 
 // Paymeny method
 
-paymentInputs.forEach(input => {
+paymentInputs.forEach((input) => {
+  input.addEventListener("change", function () {
+    // Hide all payment sections first
 
-    input.addEventListener("change", function () {
+    qrSection.hidden = true;
+    slipSection.hidden = true;
+    cashSection.hidden = true;
 
-        // Hide all payment sections first
+    // Reset conditional requirements
 
-        qrSection.hidden = true;
-        slipSection.hidden = true;
-        cashSection.hidden = true;
+    paymentSlip.required = false;
+    teacherName.required = false;
 
-        // Reset conditional requirements
+    paymentSlip.value = "";
+    teacherName.value = "";
 
-        paymentSlip.required = false;
-        teacherName.required = false;
+    clearSlipPreview();
 
-        paymentSlip.value = "";
-        teacherName.value = "";
+    if (this.value === "scan_to_pay") {
+      qrSection.hidden = false;
+      slipSection.hidden = false;
 
-        clearSlipPreview();
+      paymentSlip.required = true;
+    }
 
+    if (this.value === "cash") {
+      cashSection.hidden = false;
 
-        if (this.value === "scan_to_pay") {
-
-            qrSection.hidden = false;
-            slipSection.hidden = false;
-
-            paymentSlip.required = true;
-
-        }
-
-
-        if (this.value === "cash") {
-
-            cashSection.hidden = false;
-
-            teacherName.required = true;
-
-        }
-
-    });
-
+      teacherName.required = true;
+    }
+  });
 });
-
 
 //Slip Image preview
 
 paymentSlip.addEventListener("change", function () {
+  const file = this.files[0];
 
-    const file = this.files[0];
+  if (!file) return;
 
-    if (!file) return;
+  const allowedTypes = ["image/jpeg", "image/png"];
 
-    const allowedTypes = [
-        "image/jpeg",
-        "image/png"
-    ];
+  if (!allowedTypes.includes(file.type)) {
+    alert("Please upload JPG or PNG images only.");
 
-    if (!allowedTypes.includes(file.type)) {
+    this.value = "";
 
-        alert("Please upload JPG or PNG images only.");
+    clearSlipPreview();
 
-        this.value = "";
+    return;
+  }
 
-        clearSlipPreview();
+  // File size limit: 5 MB
 
-        return;
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Image size must not exceed 5 MB.");
 
-    }
+    this.value = "";
 
-    // File size limit: 5 MB
+    clearSlipPreview();
 
-    if (file.size > 5 * 1024 * 1024) {
+    return;
+  }
 
-        alert("Image size must not exceed 5 MB.");
+  const reader = new FileReader();
 
-        this.value = "";
+  reader.onload = function (event) {
+    document.getElementById("slipPreview").src = event.target.result;
 
-        clearSlipPreview();
+    document.getElementById("slipPreviewContainer").hidden = false;
+  };
 
-        return;
-
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function (event) {
-
-        document.getElementById("slipPreview").src =
-            event.target.result;
-
-        document.getElementById(
-            "slipPreviewContainer"
-        ).hidden = false;
-
-    };
-
-    reader.readAsDataURL(file);
-
+  reader.readAsDataURL(file);
 });
-
 
 // Clear image preview
 
 function clearSlipPreview() {
+  document.getElementById("slipPreview").src = "";
 
-    document.getElementById("slipPreview").src = "";
-
-    document.getElementById(
-        "slipPreviewContainer"
-    ).hidden = true;
-
+  document.getElementById("slipPreviewContainer").hidden = true;
 }
-
 
 // Order summary
 
 function updateSummary() {
+  const selectedStatus = document.querySelector(
+    'input[name="order_status"]:checked',
+  );
 
-    const selectedStatus =
-        document.querySelector(
-            'input[name="order_status"]:checked'
-        );
+  const selectedSize = sizeInput.value;
 
-    const selectedSize = sizeInput.value;
+  const quantity = Number(quantityInput.value) || 0;
 
-    const quantity = Number(quantityInput.value) || 0;
+  const price = shirtPrices[selectedSize] || 0;
 
-    const price = shirtPrices[selectedSize] || 0;
+  const total = price * quantity;
 
-    const total = price * quantity;
+  document.getElementById("summaryStatus").textContent = selectedStatus
+    ? selectedStatus.value === "reserve"
+      ? "Reserve"
+      : "Not reserving"
+    : "-";
 
+  document.getElementById("summarySize").textContent = selectedSize || "-";
 
-    document.getElementById("summaryStatus").textContent =
-        selectedStatus 
-        ? (selectedStatus.value === "reserve" ? "Reserve" : "Not reserving")
-        : "-";
+  document.getElementById("summaryQuantity").textContent = quantity;
 
-    document.getElementById("summarySize").textContent =
-        selectedSize || "-";
-
-    document.getElementById("summaryQuantity").textContent =
-        quantity;
-
-    document.getElementById("summaryTotal").textContent =
-        "฿" + total.toLocaleString("en-US", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-
+  document.getElementById("summaryTotal").textContent =
+    "฿" +
+    total.toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
 }
-
 
 // Update summary when size or quantity changes
 
@@ -274,103 +226,83 @@ sizeInput.addEventListener("change", updateSummary);
 
 quantityInput.addEventListener("input", updateSummary);
 
-
 // Form submit
 
 orderForm.addEventListener("submit", function (event) {
+  event.preventDefault();
 
-    event.preventDefault();
+  const selectedStatus = document.querySelector(
+    'input[name="order_status"]:checked',
+  );
 
-    const selectedStatus =
-        document.querySelector(
-            'input[name="order_status"]:checked'
-        );
+  if (!selectedStatus) {
+    alert("Please select your order intention.");
 
-    if (!selectedStatus) {
+    return;
+  }
 
-        alert("Please select your order intention.");
+  if (selectedStatus.value === "reserve") {
+    if (!sizeInput.value) {
+      alert("Please select your shirt size.");
 
-        return;
+      sizeInput.focus();
 
+      return;
     }
 
+    if (Number(quantityInput.value) < 1) {
+      alert("Quantity must be at least 1.");
 
-    if (selectedStatus.value === "reserve") {
+      quantityInput.focus();
 
-        if (!sizeInput.value) {
-
-            alert("Please select your shirt size.");
-
-            sizeInput.focus();
-
-            return;
-
-        }
-
-        if (Number(quantityInput.value) < 1) {
-
-            alert("Quantity must be at least 1.");
-
-            quantityInput.focus();
-
-            return;
-
-        }
-
-        const selectedPayment =
-            document.querySelector(
-                'input[name="payment_method"]:checked'
-            );
-
-        if (!selectedPayment) {
-
-            alert("Please select a payment method.");
-
-            return;
-
-        }
-
-        if (
-            selectedPayment.value === "scan_to_pay" &&
-            !paymentSlip.files.length
-        ) {
-
-            alert("Please upload your payment slip.");
-
-            paymentSlip.focus();
-
-            return;
-
-        }
-
-        if (
-            selectedPayment.value === "cash" &&
-            !teacherName.value.trim()
-        ) {
-
-            alert("Please enter the teacher's name.");
-
-            teacherName.focus();
-
-            return;
-
-        }
-
+      return;
     }
 
+    const selectedPayment = document.querySelector(
+      'input[name="payment_method"]:checked',
+    );
 
-    // Temporary demo success message.
-    // API connection will be added later.
+    if (!selectedPayment) {
+      alert("Please select a payment method.");
 
-    document.getElementById(
-        "successMessage"
-    ).hidden = false;
+      return;
+    }
 
-    document.getElementById(
-        "successMessage"
-    ).scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
+    if (selectedPayment.value === "scan_to_pay" && !paymentSlip.files.length) {
+      alert("Please upload your payment slip.");
 
+      paymentSlip.focus();
+
+      return;
+    }
+
+    if (selectedPayment.value === "cash" && !teacherName.value.trim()) {
+      alert("Please enter the teacher's name.");
+
+      teacherName.focus();
+
+      return;
+    }
+  }
+
+  // Temporary demo success message.
+  // API connection will be added later.
+
+  const successMessage = document.getElementById("successMessage");
+
+  if (selectedStatus.value === "reserve") {
+    successMessage.textContent =
+      "Your uniform reservation has been submitted successfully!";
+  } else {
+    successMessage.textContent =
+      "Your response has been submitted successfully. Thank you!";
+  }
+
+  successMessage.hidden = false;
+
+  successMessage.scrollIntoView({
+    behavior: "smooth",
+    block: "center",
+  });
+  
 });
