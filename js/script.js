@@ -25,6 +25,10 @@ const quantityInput = document.getElementById("quantity");
 
 const sizeInput = document.getElementById("shirtSize");
 
+const colorSection = document.getElementById("colorSection");
+
+const colorInputs = document.querySelectorAll('inpt[name="preferred_color]');
+
 
 // ================= PRICE DATA =================
 
@@ -46,22 +50,35 @@ orderStatusInputs.forEach(input => {
 
         if (this.value === "reserve") {
 
+            // Show order sections
             orderSection.hidden = false;
             colorSection.hidden = false;
 
-            updateSummary();
+            // Enable and require color selection
+            colorInputs.forEach(color => {
+                color.disabled = false;
+                color.required = true;
+            });
 
-        } else {
+        } else if (this.value === "non_reserve") {
 
+            // Hide order sections
             orderSection.hidden = true;
             colorSection.hidden = true;
 
-            // Clear Order relaated section
+            // Clear and disable color selection
+            colorInputs.forEach(color => {
+                color.checked = false;
+                color.disabled = true;
+                color.required = false;
+            });
 
-            orderForm.querySelectorAll(
-                'input[name="paymrnt_method]'
-            ).forEach(payment => payment.checked = false);
+            // Clear payment method
+            paymentInputs.forEach(payment => {
+                payment.checked = false;
+            });
 
+            // Reset order details
             sizeInput.value = "";
             quantityInput.value = 1;
 
@@ -70,41 +87,31 @@ orderStatusInputs.forEach(input => {
 
             clearSlipPreview();
 
-            // Hide payment section
+            // Hide payment sections
             qrSection.hidden = true;
             slipSection.hidden = true;
             cashSection.hidden = true;
 
-            //Resent required fields
+            // Reset required fields
             paymentSlip.required = false;
             teacherName.required = false;
 
-            document.querySelectorAll(
-                'input[name=preferred_color]'
-            ).forEach(input => input.checked = false);
-            
         }
 
-        //     orderSection.hidden = true;
-
-        //     // Clear order-related selections
-        //     orderForm.querySelectorAll(
-        //         'input[name="payment_method"]'
-        //     ).forEach(payment => payment.checked = false);
-
-        //     sizeInput.value = "";
-        //     quantityInput.value = 1;
-
-        //     paymentSlip.value = "";
-        //     teacherName.value = "";
-
-        //     clearSlipPreview();
-
-        // }
+        updateSummary();
 
     });
 
 });
+
+// Set the correct initial state when the page loads
+const initialStatus = document.querySelector(
+    'input[name="order_status"]:checked'
+);
+
+if (initialStatus) {
+    initialStatus.dispatchEvent(new Event("change"));
+}
 
 
 // Paymeny method
@@ -223,7 +230,7 @@ function clearSlipPreview() {
 }
 
 
-// ================= ORDER SUMMARY =================
+// Order summary
 
 function updateSummary() {
 
@@ -242,7 +249,9 @@ function updateSummary() {
 
 
     document.getElementById("summaryStatus").textContent =
-        selectedStatus ? "Reserve" : "-";
+        selectedStatus 
+        ? (selectedStatus.value === "reserve" ? "Reserve" : "Not reserving")
+        : "-";
 
     document.getElementById("summarySize").textContent =
         selectedSize || "-";
