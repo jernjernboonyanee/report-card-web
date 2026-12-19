@@ -1,41 +1,408 @@
+
+
+:root {
+    --primary: #A92332;
+    --primary-dark: #7F1725;
+    --primary-light: #FBEAEC;
+
+    
+    --background: #F8F6F6;
+    --white: #FFFFFF;
+
+    
+    --text: #30282A;
+    --muted: #887D80;
+
+    
+    --border: #E8DADD;
+    --accent: #D94A52;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
 body {
-  background-color: rgb(2, 2, 38);
-  color: white;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
 }
 
-img.SWB-logo {
-  border-radius: 50%;
-  max-width: 200 px;
-  max-height: 200px;
-  margin-left: 20px;
+
+/* ================= Header ================= */
+
+.school-header {
+    background-color: var(--white);
 }
 
-.intro {
-  display: flex;
-  flex-direction: row;
-  max-width: 700px;
-  padding: 50px;
+.logo-placeholder {
+    width: 110px;
+    height: 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    
+    color: var(--primary);
+    font-weight: bold;
 }
 
-.intro h1 {
-  text-align: center;
-  justify-content: center;
-  margin-top: 50px;
+.school-name {
+    color: var(--primary);
+    font-weight: 700;
 }
 
-.info {
-  margin-left: 20px;
-  max-width: 600px;
 
-  text-align: center;
-  justify-content: center;
-  margin-top: 50px;
+/* Navbar */
+
+.custom-navbar {
+    background-color: var(--primary);
 }
 
-.size-table {
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
+.custom-navbar .nav-link {
+    color: white;
+    opacity: 0.85;
+    margin-left: 12px;
+}
+
+.custom-navbar .nav-link:hover {
+    opacity: 1;
+    color: white;
+}
+
+
+/* Main titile */
+
+.page-title {
+    color: var(--primary);
+    font-weight: 750;
+}
+
+/* Form section */
+
+.form-section {
+    background-color: var(--white);
+
+    padding: 35px;
+    margin-bottom: 30px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 4px 20px rgba(20, 40, 80, 0.05);
+
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.section-heading h3 {
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+.section-number {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #E9EEF8;
+    color: var(--primary);
+
+    border-radius: 12px;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* Input */
+
+.form-label {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.form-control,
+.form-select {
+    padding: 12px;
+
+    border: 1px solid #DCE1EA;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 0.2rem rgba(35, 61, 112, 0.12);
+}
+
+
+/* Choice */
+
+.choice-card {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px;
+
+    height: 100%;
+
+    border: 1px solid #DCE1EA;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.choice-card:hover {
+    border-color: var(--primary);
+    background-color: #F7F9FD;
+}
+
+.choice-card:has(input:checked) {
+    border: 2px solid var(--primary);
+    background-color: #F0F4FC;
+}
+
+.choice-card input {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+}
+
+.choice-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.choice-content strong {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.choice-content small {
+    color: var(--muted);
+}
+
+
+/* Product preview */
+
+.product-image {
+    width: 100%;
+    max-width: 550px;
+    max-height: 350px;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+}
+
+.size-chart-image {
+    width: 100%;
+    max-width: 650px;
+
+    object-fit: contain;
+}
+
+.table thead th {
+    background-color: var(--primary);
+    color: white;
+}
+
+
+/* QR code */
+
+.qr-placeholder {
+    text-align: center;
+
+    padding: 30px;
+
+    background-color: #F5F7FA;
+
+    border: 1px dashed #AAB5C7;
+    border-radius: 12px;
+}
+
+.qr-box {
+    width: 180px;
+    height: 180px;
+
+    margin: 20px auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px dashed var(--primary);
+
+    color: var(--primary);
+    background-color: white;
+
+    font-weight: bold;
+}
+
+/* Slip */
+.slip-preview {
+    max-width: 100%;
+    max-height: 350px;
+
+    border-radius: 10px;
+    border: 1px solid #DCE1EA;
+
+    object-fit: contain;
+}
+
+/* Vote for color */
+.color-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 20px;
+    height: 100%;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background-color: var(--white);
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.color-card:hover {
+    border-color: var(--primary);
+}
+
+.color-card:has(input:checked) {
+    border: 2px solid var(--primary);
+    background-color: var(--primary-light);
+}
+
+.color-card input {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+}
+
+.color-swatch {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.color-swatch.navy {
+    background-color: #233D70;
+}
+
+.color-swatch.red {
+    background-color: #A92332;
+}
+
+.color-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.color-content strong {
+    color: var(--text);
+    font-size: 16px;
+}
+
+.color-content small {
+    color: var(--muted);
+}
+
+/* Summary */
+
+.summary-box {
+    padding: 25px;
+
+    background-color: #F0F4FC;
+
+    border-radius: 12px;
+
+    border: 1px solid #DCE4F2;
+}
+
+.total-price {
+    color: var(--primary);
+    font-weight: 750;
+}
+
+
+/* Submit btn */
+
+.btn-submit {
+    background-color: var(--primary);
+    color: white;
+
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    border-radius: 10px;
+
+    transition: 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-dark);
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--primary);
+    color: white;
+}
+
+.footer small {
+    opacity: 0.7;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .form-section {
+        padding: 22px 18px;
+    }
+
+    .page-title {
+        font-size: 26px;
+    }
+
+    .school-name {
+        font-size: 18px;
+    }
+
+    .choice-card {
+        padding: 16px;
+    }
+
 }

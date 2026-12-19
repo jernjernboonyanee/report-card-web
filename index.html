@@ -3,62 +3,541 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Report card web</title>
+
+    <title>Shop Uniform Reservation</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
-    <div class="container">
-      <div class="header">
-      <nav><a href="#info">Info</a></nav>
-      <div class="intro">
-        <img
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtspO1enZ2vaW2p97AVfKu4GBj1Byzmpoi-wzL72fZiw&s=10"
-          alt="SWB logo"
-          class="SWB-logo"
-        />
-        <h1>Sarasas Witaed Bangbon School แบบฟอร์มสำรวจความประสงค์</h1>
+    <header class="school-header">
+      <div class="container d-flex align-items-center gap-3 py-3">
+        <div class="logo-placeholder">
+          <img
+            src="data:image/png;base64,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"
+            alt="SWB logo"
+            width="110px"
+            height="100px"
+          />
+        </div>
+
+        <div>
+          <h2 class="school-name mb-0">Sarasas Witaed Bangbon School</h2>
+          <small>Shop Uniform Reservation System</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= Navbar ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="#"> SHOP ORDER </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#student"> Student Profile </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#intention"> Order Intention </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#order"> Order Details </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="container py-5">
+      <div class="text-center mb-5">
+        <h1 class="page-title">Shop Uniform Reservation</h1>
+
+        <p class="text-muted">Student Order Survey and Reservation Form</p>
       </div>
 
-      <div class="info" id="info">
-        <h3>คำชี้แจง</h3>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
-          quod. Lorem ipsum dolor sit amet consectetur adipisicing elit.
-          Quisquam, quod. Lorem ipsum dolor sit amet consectetur adipisicing
-          elit. Quisquam, quod. Lorem ipsum dolor sit amet consectetur
-          adipisicing elit. Quisquam, quod. Lorem ipsum dolor sit amet
-          consectetur adipisicing elit. Quisquam, quod. Lorem ipsum dolor sit
-          amet consectetur adipisicing elit. Quisquam, quod. Lorem ipsum dolor
-          sit amet consectetur adipisicing elit. Quisquam, quod. Lorem ipsum
-          dolor sit amet consectetur adipisicing elit. Quisquam, quod. Lorem
-          ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
-          quod. Lorem ipsum dolor sit amet consectetur adipisicing elit.
-          Quisquam, quod. Lorem ipsum dolor sit amet consectetur adipisicing
-          elit. Quisquam, quod. Lorem ipsum dolor sit amet consectetur
-          adipisicing elit. Id earum doloribus debitis quae eum asperiores
-          distinctio ipsa eaque dolorum illum neque quis aut, laboriosam,
-          aliquam iste praesentium nam sit eos!
-        </p>
-      </div>
+      <form id="orderForm">
+        <!-- Section 01 -->
+        <section id="student" class="form-section">
+          <div class="section-heading">
+            <span class="section-number">01</span>
 
-      <div class="size-table">
-        <h3>ตารางเทียบไซส์เสื้อ</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>size</th>
-              <th> รอบอก</th>
-              <th>รอบเอว</th>
-              <th>ความยาวเสื้อ</th>
-            </tr>
-          </thead>
-        </table>
+            <div>
+              <h3>Student Profile</h3>
+              <p>Student Information</p>
+            </div>
+          </div>
 
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Title *</label>
 
-      </div>
-      
-      
-    </div>
+              <select class="form-select" name="title" required>
+                <option value="">Select title</option>
+                <option value="นาย">นาย</option>
+                <option value="นางสาว">นางสาว</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">First Name *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="first_name"
+                placeholder="Enter first name"
+                required
+              />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Last Name *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="last_name"
+                placeholder="Enter last name"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Student ID *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="student_id"
+                placeholder="Enter student ID"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Grade *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="grade"
+                placeholder="Grade 10 - 12"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Study Plan *</label>
+
+              <select class="form-select" name="study_plan" required>
+                <option value="">Select study plan</option>
+                <option value="Science-Math">Science-Math</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Class / Room *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="class_room"
+                placeholder="Enter class / room"
+                required
+              />
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label">Phone Number *</label>
+
+              <input
+                type="tel"
+                class="form-control"
+                name="phone_number"
+                placeholder="08X-XXX-XXXX"
+                required
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 02 -->
+        <section id="intention" class="form-section">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+
+            <div>
+              <h3>Order Intention</h3>
+              <p>Reservation Preference</p>
+            </div>
+          </div>
+
+          <label class="form-label fw-semibold mb-3">
+            Do you wish to reserve a shop uniform? *
+          </label>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="choice-card">
+                <input
+                  type="radio"
+                  name="order_status"
+                  value="reserve"
+                  required
+                />
+
+                <span class="choice-content">
+                  <strong>Reserve</strong>
+                  <small>I wish to reserve a shop uniform.</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="col-md-6">
+              <label class="choice-card">
+                <input type="radio" name="order_status" value="non_reserve" />
+
+                <span class="choice-content">
+                  <strong>Non-reserve</strong>
+                  <small>I do not wish to reserve.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3 Vote for color-->
+        <section class="form-section" id="colorSection" hidden>
+          <div class="section-heading">
+            <div class="section-number">03</div>
+
+            <div>
+              <h3>Shop Shirt Color Preference</h3>
+              <p>Choose your preferred shop shirt color.</p>
+            </div>
+          </div>
+
+          <label class="form-label mb-3">
+            Which color would you prefer?
+            <span class="text-danger">*</span>
+          </label>
+
+          <div class="row g-3">
+            <!-- NAVY BLUE -->
+            <div class="col-md-6">
+              <label class="color-card">
+                <input
+                  type="radio"
+                  name="preferred_color"
+                  value="navy_blue"
+                  required
+                />
+
+                <span class="color-swatch navy"></span>
+
+                <div class="color-content">
+                  <strong>Navy Blue</strong>
+                  <small>Classic & Professional</small>
+                </div>
+              </label>
+            </div>
+
+            <!-- RED -->
+            <div class="col-md-6">
+              <label class="color-card">
+                <input
+                  type="radio"
+                  name="preferred_color"
+                  value="red"
+                  required
+                />
+
+                <span class="color-swatch red"></span>
+
+                <div class="color-content">
+                  <strong>Red</strong>
+                  <small>Bold & Energetic</small>
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4 Order summary -->
+        <section id="order" class="form-section" hidden>
+          <div class="section-heading">
+            <span class="section-number">03</span>
+
+            <div>
+              <h3>Order Details</h3>
+              <p>Size Selection and Payment</p>
+            </div>
+          </div>
+
+          <!-- Product Image -->
+          <div class="text-center mb-4">
+            <img
+              src="assets/shop-uniform.png"
+              alt="Shop Uniform"
+              class="product-image"
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+
+          <!-- Size Chart -->
+          <h5 class="fw-bold mb-3">Size Chart</h5>
+
+          <div class="text-center mb-3">
+            <img
+              src="assets/size-chart.png"
+              alt="Uniform Size Chart"
+              class="size-chart-image"
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+
+          <!-- size  and prices -->
+          <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Measurement</th>
+                  <th>Price (THB)</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>S</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+
+                <tr>
+                  <td>M</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+
+                <tr>
+                  <td>L</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+
+                <tr>
+                  <td>XL</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Size Selection -->
+          <div class="row g-3 mt-3">
+            <div class="col-md-6">
+              <label class="form-label">Shirt Size *</label>
+
+              <select class="form-select" id="shirtSize" name="shirt_size">
+                <option value="">Select size</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Quantity *</label>
+
+              <input
+                type="number"
+                class="form-control"
+                id="quantity"
+                name="quantity"
+                min="1"
+                value="1"
+              />
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="mt-5">
+            <h5 class="fw-bold mb-3">Payment Method</h5>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="choice-card">
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    value="scan_to_pay"
+                  />
+
+                  <span class="choice-content">
+                    <strong>Scan to Pay</strong>
+                    <small>Payment via QR Code</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="col-md-6">
+                <label class="choice-card">
+                  <input type="radio" name="payment_method" value="cash" />
+
+                  <span class="choice-content">
+                    <strong>Cash</strong>
+                    <small>Pay in cash</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- QR Code -->
+          <div id="qrSection" class="mt-4" hidden>
+            <div class="qr-placeholder">
+              <h6>Scan to Pay</h6>
+
+              <div class="qr-box">QR CODE</div>
+
+              <p class="text-muted small">
+                Payment QR Code will be added later.
+              </p>
+            </div>
+          </div>
+
+          <!-- Upload Slip -->
+          <div id="slipSection" class="mt-4" hidden>
+            <label class="form-label fw-semibold"> Payment Slip * </label>
+
+            <input
+              type="file"
+              class="form-control"
+              id="paymentSlip"
+              name="payment_slip"
+              accept="image/png,image/jpeg"
+            />
+
+            <div id="slipPreviewContainer" class="mt-3" hidden>
+              <p class="small fw-semibold">Slip Preview</p>
+
+              <img
+                id="slipPreview"
+                class="slip-preview"
+                alt="Payment slip preview"
+              />
+            </div>
+          </div>
+
+          <!-- Cash Teacher -->
+          <div id="cashSection" class="mt-4" hidden>
+            <label class="form-label fw-semibold"> Paid to Teacher * </label>
+
+            <input
+              type="text"
+              class="form-control"
+              id="teacherName"
+              name="teacher_name"
+              placeholder="Enter teacher's name"
+            />
+          </div>
+
+          <!-- Additional Notes -->
+          <div class="mt-4">
+            <label class="form-label fw-semibold"> Additional Notes </label>
+
+            <textarea
+              class="form-control"
+              name="notes"
+              rows="3"
+              placeholder="e.g. Collect at the teachers' office, paid in cash to T. ..."
+            ></textarea>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="summary-box mt-5">
+            <h5 class="fw-bold mb-3">Order Summary</h5>
+
+            <div class="d-flex justify-content-between mb-2">
+              <span>Order Status</span>
+              <strong id="summaryStatus">Reserve</strong>
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+              <span>Shirt Size</span>
+              <strong id="summarySize">-</strong>
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+              <span>Quantity</span>
+              <strong id="summaryQuantity">1</strong>
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between">
+              <strong>Total Price</strong>
+
+              <h4 class="total-price mb-0" id="summaryTotal">฿0.00</h4>
+            </div>
+
+            <small class="text-muted">
+              Final price will be calculated using the confirmed price list.
+            </small>
+          </div>
+        </section>
+
+        <!-- ================= SUBMIT ================= -->
+        <div class="text-center mt-5">
+          <button type="submit" class="btn btn-submit px-5 py-3">
+            SUBMIT RESERVATION
+          </button>
+        </div>
+
+        <!-- Success message -->
+        <div
+          id="successMessage"
+          class="alert alert-success mt-4"
+          role="alert"
+          hidden
+        >
+          <h5>Submission Successful!</h5>
+
+          <p class="mb-0">Your information has been submitted successfully.</p>
+        </div>
+      </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer text-center py-4">
+      <p class="mb-1">SWB Shop Uniform Reservation System</p>
+
+      <small> © 2026 Sarasas Witaed Bangbon School</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/script.js"></script>
   </body>
 </html>
