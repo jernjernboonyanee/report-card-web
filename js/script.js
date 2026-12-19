@@ -304,5 +304,4 @@ orderForm.addEventListener("submit", function (event) {
     behavior: "smooth",
     block: "center",
   });
-  
 });
