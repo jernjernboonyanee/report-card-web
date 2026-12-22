@@ -28,7 +28,10 @@
 
         <div>
           <h2 class="school-name mb-0">Sarasas Witaed Bangbon School</h2>
-          <small>Engineering shop Uniform Reservation System</small>
+          <small
+            >Bilingual Program Engineering shop Uniform Reservation
+            System</small
+          >
         </div>
       </div>
     </header>
@@ -36,7 +39,9 @@
     <!-- ================= Navbar ================= -->
     <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
       <div class="container">
-        <a class="navbar-brand fw-semibold" href="#"> ENGINEERING SHOP ORDER </a>
+        <a class="navbar-brand fw-semibold" href="#">
+          Bilingual Program ENGINEERING SHOP ORDER
+        </a>
 
         <button
           class="navbar-toggler"
@@ -50,15 +55,41 @@
         <div class="collapse navbar-collapse" id="mainNavbar">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link" href="#student"> Student Profile </a>
+              <a class="nav-link" href="#student" data-i18n="studentProfile">
+                Student Profile
+              </a>
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="#intention"> Order Intention </a>
+              <a class="nav-link" href="#intention" data-i18n="orderIntention">
+                Order Intention
+              </a>
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="#order"> Order Details </a>
+              <a class="nav-link" href="#order" data-i18n="orderDatails">
+                Order Details
+              </a>
+            </li>
+
+            <li class="nav-item ms-lg-3 d-flex align-items-center gap-2">
+              <button
+                type="button"
+                class="btn btn-sm btn-light"
+                id="langEN"
+                onclick="changeLanguage('en')"
+              >
+                EN
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-light"
+                id="langTH"
+                onclick="changeLanguage('th')"
+              >
+                TH
+              </button>
             </li>
           </ul>
         </div>
@@ -68,7 +99,9 @@
     <!-- Main -->
     <main class="container py-5">
       <div class="text-center mb-5">
-        <h1 class="page-title">Engineering Shop Uniform Reservation</h1>
+        <h1 class="page-title">
+          Bilingual Program Engineering Shop Uniform Reservation
+        </h1>
 
         <p class="text-muted">Student Order Survey and Reservation Form</p>
       </div>
@@ -80,14 +113,14 @@
             <span class="section-number">01</span>
 
             <div>
-              <h3>Student Profile</h3>
-              <p>Student Information</p>
+              <h3 data-i18n>Student Profile</h3>
+              <p data-i18n>Student Information</p>
             </div>
           </div>
 
           <div class="row g-3">
             <div class="col-md-4">
-              <label class="form-label">Title *</label>
+              <label class="form-label" data-i18n="title">Title *</label>
 
               <select class="form-select" name="title" required>
                 <option value="">Select title</option>
@@ -97,31 +130,37 @@
             </div>
 
             <div class="col-md-4">
-              <label class="form-label">First Name *</label>
+              <label class="form-label" data-i18n="firstName"
+                >First Name *</label
+              >
 
               <input
                 type="text"
                 class="form-control"
                 name="first_name"
                 placeholder="Enter first name"
+                data-i18n-placeholder="firstNamePlaceholder"
                 required
               />
             </div>
 
             <div class="col-md-4">
-              <label class="form-label">Last Name *</label>
+              <label class="form-label" data-i18n="lastName">Last Name *</label>
 
               <input
                 type="text"
                 class="form-control"
                 name="last_name"
                 placeholder="Enter last name"
+                data-i18n-placeholder="lastNamePlaceholder"
                 required
               />
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Student ID *</label>
+              <label class="form-label" data-i18n="studentID"
+                >Student ID *</label
+              >
 
               <input
                 type="text"
@@ -133,7 +172,7 @@
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Grade *</label>
+              <label class="form-label" data-i18n="grade">Grade *</label>
 
               <input
                 type="text"
@@ -145,7 +184,9 @@
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Study Plan *</label>
+              <label class="form-label" data-i18n="studyPlan"
+                >Study Plan *</label
+              >
 
               <select class="form-select" name="study_plan" required>
                 <option value="">Select study plan</option>
@@ -154,7 +195,9 @@
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Class / Room *</label>
+              <label class="form-label" data-i18n="classRoom"
+                >Class / Room *</label
+              >
 
               <input
                 type="text"
@@ -166,7 +209,9 @@
             </div>
 
             <div class="col-md-12">
-              <label class="form-label">Phone Number *</label>
+              <label class="form-label" data-i18n="phoneNumber"
+                >Phone Number *</label
+              >
 
               <input
                 type="tel"
@@ -185,12 +230,15 @@
             <span class="section-number">02</span>
 
             <div>
-              <h3>Order Intention</h3>
-              <p>Reservation Preference</p>
+              <h3 data-i18n="orderIntention">Order Intention</h3>
+              <p data-i18n="reservationPreference">Reservation Preference</p>
             </div>
           </div>
 
-          <label class="form-label fw-semibold mb-3">
+          <label
+            class="form-label fw-semibold mb-3"
+            data-i18n="reserveQuestion"
+          >
             Do you wish to reserve a shop uniform? *
           </label>
 
@@ -205,8 +253,10 @@
                 />
 
                 <span class="choice-content">
-                  <strong>Reserve</strong>
-                  <small>I wish to reserve a shop uniform.</small>
+                  <strong data-i18n="reserve">Reserve</strong>
+                  <small data-i18n="reserveDescription"
+                    >I wish to reserve a shop uniform.</small
+                  >
                 </span>
               </label>
             </div>
@@ -216,8 +266,10 @@
                 <input type="radio" name="order_status" value="non_reserve" />
 
                 <span class="choice-content">
-                  <strong>Non-reserve</strong>
-                  <small>I do not wish to reserve.</small>
+                  <strong data-i18n="nonReserve">Non-reserve</strong>
+                  <small data-i18n="nonReserveDescription"
+                    >I do not wish to reserve.</small
+                  >
                 </span>
               </label>
             </div>
@@ -230,16 +282,19 @@
             <div class="section-number">03</div>
 
             <div>
-              <h3>Engineering Shop Shirt Color Preference</h3>
-              <p>Choose your preferred shop shirt color.</p>
+              <h3 data-i18n="colorPreference">
+                Engineering Shop Shirt Color Preference
+              </h3>
+              <p data-i18n="colorDescription">
+                Choose your preferred shop shirt color.
+              </p>
             </div>
           </div>
 
           <label class="form-label mb-3">
-            Which color would you prefer?
+            <span data-i18n="chooseColor"> Which color would you prefer? </span>
             <span class="text-danger">*</span>
           </label>
-
           <div class="row g-3">
             <!-- NAVY BLUE -->
             <div class="col-md-6">
@@ -254,8 +309,10 @@
                 <span class="color-swatch navy"></span>
 
                 <div class="color-content">
-                  <strong>Navy Blue</strong>
-                  <small>Classic & Professional</small>
+                  <strong data-i18n="navyBlue">Navy Blue</strong>
+                  <small data-i18n="navyDescription"
+                    >Classic & Professional</small
+                  >
                 </div>
               </label>
             </div>
@@ -273,8 +330,8 @@
                 <span class="color-swatch red"></span>
 
                 <div class="color-content">
-                  <strong>Red</strong>
-                  <small>Bold & Energetic</small>
+                  <strong data-i18n="red">Red</strong>
+                  <small data-i18n="redDescription">Bold & Energetic</small>
                 </div>
               </label>
             </div>
@@ -287,8 +344,8 @@
             <span class="section-number">03</span>
 
             <div>
-              <h3>Order Details</h3>
-              <p>Size Selection and Payment</p>
+              <h3 data-i18n="orderDetails">Order Details</h3>
+              <p data-i18n="orderDescription">Size Selection and Payment</p>
             </div>
           </div>
 
@@ -303,7 +360,7 @@
           </div>
 
           <!-- Size Chart -->
-          <h5 class="fw-bold mb-3">Size Chart</h5>
+          <h5 class="fw-bold mb-3" data-i18n="sizeChart">Size Chart</h5>
 
           <div class="text-center mb-3">
             <img
@@ -356,9 +413,16 @@
           <!-- Size Selection -->
           <div class="row g-3 mt-3">
             <div class="col-md-6">
-              <label class="form-label">Shirt Size *</label>
 
-              <select class="form-select" id="shirtSize" name="shirt_size">
+              <label class="form-label" data-i18n="shirtSize"
+                >Shirt Size *
+                </label>
+
+              <select
+                class="form-select"
+                id="shirtSize"
+                name="shirt_size"
+              >
                 <option value="">Select size</option>
                 <option value="S">S</option>
                 <option value="M">M</option>
@@ -368,7 +432,7 @@
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Quantity *</label>
+              <label class="form-label" data-i18n="quantity">Quantity *</label>
 
               <input
                 type="number"
@@ -383,7 +447,9 @@
 
           <!-- Payment Method -->
           <div class="mt-5">
-            <h5 class="fw-bold mb-3">Payment Method</h5>
+            <h5 class="fw-bold mb-3" data-i18n="paymentMethod">
+              Payment Method
+            </h5>
 
             <div class="row g-3">
               <div class="col-md-6">
@@ -395,8 +461,10 @@
                   />
 
                   <span class="choice-content">
-                    <strong>Scan to Pay</strong>
-                    <small>Payment via QR Code</small>
+                    <strong data-i18n="scanToPay">Scan to Pay</strong>
+                    <small data-i18n="scanDescription"
+                      >Payment via QR Code</small
+                    >
                   </span>
                 </label>
               </div>
@@ -406,8 +474,8 @@
                   <input type="radio" name="payment_method" value="cash" />
 
                   <span class="choice-content">
-                    <strong>Cash</strong>
-                    <small>Pay in cash</small>
+                    <strong data-i18n="cash">Cash</strong>
+                    <small data-i18n="cashDescription">Pay in cash</small>
                   </span>
                 </label>
               </div>
@@ -429,7 +497,9 @@
 
           <!-- Upload Slip -->
           <div id="slipSection" class="mt-4" hidden>
-            <label class="form-label fw-semibold"> Payment Slip * </label>
+            <label class="form-label fw-semibold" data-i18n="paymentSlip">
+              Payment Slip *
+            </label>
 
             <input
               type="file"
@@ -452,7 +522,9 @@
 
           <!-- Cash Teacher -->
           <div id="cashSection" class="mt-4" hidden>
-            <label class="form-label fw-semibold"> Paid to Teacher * </label>
+            <label class="form-label fw-semibold" data-i18n="paidToTeacher">
+              Paid to Teacher *
+            </label>
 
             <input
               type="text"
@@ -465,7 +537,9 @@
 
           <!-- Additional Notes -->
           <div class="mt-4">
-            <label class="form-label fw-semibold"> Additional Notes </label>
+            <label class="form-label fw-semibold" data-i18n="additionalNotes">
+              Additional Notes
+            </label>
 
             <textarea
               class="form-control"
@@ -477,27 +551,27 @@
 
           <!-- Order Summary -->
           <div class="summary-box mt-5">
-            <h5 class="fw-bold mb-3">Order Summary</h5>
+            <h5 class="fw-bold mb-3" data-i18n="orderSummary">Order Summary</h5>
 
             <div class="d-flex justify-content-between mb-2">
-              <span>Order Status</span>
+              <span data-i18n="orderStatus">Order Status</span>
               <strong id="summaryStatus">Reserve</strong>
             </div>
 
             <div class="d-flex justify-content-between mb-2">
-              <span>Shirt Size</span>
+              <span data-i18n="shirtSize">Shirt Size</span>
               <strong id="summarySize">-</strong>
             </div>
 
             <div class="d-flex justify-content-between mb-2">
-              <span>Quantity</span>
+              <span data-i18n="quantity">Quantity</span>
               <strong id="summaryQuantity">1</strong>
             </div>
 
             <hr />
 
             <div class="d-flex justify-content-between">
-              <strong>Total Price</strong>
+              <strong data-i18n="totalPrice">Total Price</strong>
 
               <h4 class="total-price mb-0" id="summaryTotal">฿0.00</h4>
             </div>
@@ -510,7 +584,11 @@
 
         <!-- ================= SUBMIT ================= -->
         <div class="text-center mt-5">
-          <button type="submit" class="btn btn-submit px-5 py-3">
+          <button
+            type="submit"
+            class="btn btn-submit px-5 py-3"
+            data-i18n="submit"
+          >
             SUBMIT RESERVATION
           </button>
         </div>
@@ -522,9 +600,9 @@
           role="alert"
           hidden
         >
-          <h5>Submission Successful!</h5>
+          <h5 data-i18n="submissionSuccessful">Submission Successful!</h5>
 
-          <p class="mb-0">Your information has been submitted successfully.</p>
+          <p class="mb-0" data-i18n="">Your information has been submitted successfully.</p>
         </div>
       </form>
     </main>

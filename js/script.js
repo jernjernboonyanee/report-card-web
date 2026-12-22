@@ -26,10 +26,9 @@ const sizeInput = document.getElementById("shirtSize");
 
 const colorSection = document.getElementById("colorSection");
 
-const colorInputs = document.querySelectorAll('inpt[name="preferred_color]');
+const colorInputs = document.querySelectorAll('input[name="preferred_color]');
 
-// ================= PRICE DATA =================
-
+// Price Data
 // Replace these prices with actual prices later.
 
 const shirtPrices = {
@@ -285,23 +284,216 @@ orderForm.addEventListener("submit", function (event) {
     }
   }
 
-  // Temporary demo success message.
-  // API connection will be added later.
+  
+// Success Message
 
-  const successMessage = document.getElementById("successMessage");
+const successMessage = document.getElementById("successMessage");
 
-  if (selectedStatus.value === "reserve") {
-    successMessage.textContent =
-      "Your uniform reservation has been submitted successfully!";
-  } else {
-    successMessage.textContent =
-      "Your response has been submitted successfully. Thank you!";
-  }
+const successKey =
+  selectedStatus.value === "reserve"
+    ? "successReserve"
+    : "successNonReserve";
 
-  successMessage.hidden = false;
+// Update success message using current language
+successMessage.querySelector("h5").textContent =
+  t("submissionSuccessful");
 
-  successMessage.scrollIntoView({
-    behavior: "smooth",
-    block: "center",
-  });
+successMessage.querySelector("p").textContent =
+  t(successKey);
+
+// Show success message
+successMessage.hidden = false;
+
+successMessage.scrollIntoView({
+  behavior: "smooth",
+  block: "center",
 });
+
+// ================= LANGUAGE SYSTEM =================
+
+const translations = {
+  en: {
+    title: "Title",
+    studentProfile: "Student Profile",
+    studentInformation: "Student Information",
+    firstName: "First Name",
+    lastName: "Last Name",
+    studentID: "Student ID",
+    grade: "Grade",
+    studyPlan: "Study Plan",
+    classRoom: "Class / Room",
+    phoneNumber: "Phone Number",
+
+    orderIntention: "Order Intention",
+    reservationPreference: "Reservation Preference",
+    reserveQuestion: "Do you wish to reserve a shop uniform?",
+    reserve: "Reserve",
+    nonReserve: "Non-reserve",
+
+    colorPreference: "Engineering Shop Shirt Color Preference",
+    chooseColor: "Which color would you prefer?",
+    navyBlue: "Navy Blue",
+    red: "Red",
+
+    orderDetails: "Order Details",
+    sizeChart: "Size Chart",
+    shirtSize: "Shirt Size",
+    quantity: "Quantity",
+    paymentMethod: "Payment Method",
+    scanToPay: "Scan to Pay",
+    scanDescription: "Payment via QR Code",
+    cash: "Cash",
+    cashDescription: "Pay in cash",
+    paymentSlip: "Payment Slip",
+    paidToTeacher: "Paid to Teacher",
+    additionalNotes: "Additional Notes",
+    orderSummary: "Order Summary",
+    orderStatus: "Order Status",
+    totalPrice: "Total Price",
+
+    submit: "SUBMIT RESERVATION",
+    submissionSuccessful: "Submission Successful!",
+    submissionDescription: "Your information has been submitted successfully.",
+
+    alertOrder: "Please select your order intention.",
+    alertSize: "Please select your shirt size.",
+    alertQuantity: "Quantity must be at least 1.",
+    alertPayment: "Please select a payment method.",
+    alertSlip: "Please upload your payment slip.",
+    alertTeacher: "Please enter the teacher's name.",
+    alertFileType: "Please upload JPG or PNG images only.",
+    alertFileSize: "Image size must not exceed 5 MB.",
+
+    successReserve: "Your uniform reservation has been submitted successfully!",
+    successNonReserve:
+      "Your response has been submitted successfully. Thank you!",
+  },
+
+  th: {
+    title: "คำนำหน้า",
+    studentProfile: "ข้อมูลนักเรียน",
+    studentInformation: "รายละเอียดนักเรียน",
+    firstName: "ชื่อ",
+    lastName: "นามสกุล",
+    studentID: "รหัสนักเรียน",
+    grade: "ระดับชั้น",
+    studyPlan: "แผนการเรียน",
+    classRoom: "ห้องเรียน",
+    phoneNumber: "เบอร์โทรศัพท์",
+
+    orderIntention: "ความประสงค์ในการจอง",
+    reservationPreference: "ตัวเลือกการจอง",
+    reserveQuestion: "คุณต้องการจองเสื้อช็อปหรือไม่?",
+    reserve: "ต้องการจอง",
+    nonReserve: "ไม่ต้องการจอง",
+
+    colorPreference: "สีที่คุณต้องการ",
+    chooseColor: "คุณชอบเสื้อสีใด?",
+    navyBlue: "สีน้ำเงินกรมท่า",
+    red: "สีแดง",
+
+    orderDetails: "รายละเอียดการสั่งซื้อ",
+    sizeChart: "ตารางขนาดเสื้อ",
+    shirtSize: "ขนาดเสื้อ",
+    quantity: "จำนวน",
+    paymentMethod: "วิธีการชำระเงิน",
+    scanToPay: "สแกนเพื่อชำระเงิน",
+    scanDescription: "ชำระผ่าน QR Code",
+    cash: "เงินสด",
+    cashDescription: "ชำระด้วยเงินสด",
+    paymentSlip: "หลักฐานการชำระเงิน",
+    paidToTeacher: "ชื่อคุณครูที่รับชำระเงิน",
+    additionalNotes: "หมายเหตุเพิ่มเติม",
+    orderSummary: "สรุปรายการสั่งซื้อ",
+    orderStatus: "สถานะการจอง",
+    totalPrice: "ราคารวม",
+
+    submit: "ส่งแบบฟอร์มการจอง",
+    submissionSuccessful: "ส่งข้อมูลสำเร็จ",
+    submissionDescription: "ส่งข้อมูลของคุณเรียบร้อย",
+
+    alertOrder: "กรุณาเลือกความประสงค์ในการจอง",
+    alertSize: "กรุณาเลือกขนาดเสื้อ",
+    alertQuantity: "จำนวนเสื้อต้องไม่น้อยกว่า 1 ตัว",
+    alertPayment: "กรุณาเลือกวิธีการชำระเงิน",
+    alertSlip: "กรุณาอัปโหลดหลักฐานการชำระเงิน",
+    alertTeacher: "กรุณากรอกชื่อคุณครู",
+    alertFileType: "กรุณาอัปโหลดเฉพาะไฟล์ JPG หรือ PNG",
+    alertFileSize: "ขนาดไฟล์ต้องไม่เกิน 5 MB",
+
+    successReserve: "ส่งข้อมูลการจองเสื้อสำเร็จแล้ว!",
+    successNonReserve: "ส่งแบบสำรวจเรียบร้อยแล้ว ขอบคุณ!",
+  },
+};
+
+// Current language
+let currentLanguage = "en";
+
+// Get translated text
+function t(key) {
+  return translations[currentLanguage][key] || key;
+}
+
+// Change language
+
+
+function changeLanguage(lang) {
+  if (!translations[lang]) return;
+
+  currentLanguage = lang;
+
+  // Save selected language
+  localStorage.setItem("language", lang);
+
+  // Translate text
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+
+    if (translations[lang][key]) {
+      element.textContent = translations[lang][key];
+    }
+  });
+
+  // Translate placeholders
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    const key = element.dataset.i18nPlaceholder;
+
+    if (translations[lang][key]) {
+      element.placeholder = translations[lang][key];
+    }
+  });
+
+  // Update document language
+  document.documentElement.lang = lang;
+
+  // Update language buttons
+  document.getElementById("langEN").className =
+    lang === "en"
+      ? "btn btn-sm btn-light"
+      : "btn btn-sm btn-outline-light";
+
+  document.getElementById("langTH").className =
+    lang === "th"
+      ? "btn btn-sm btn-light"
+      : "btn btn-sm btn-outline-light";
+}
+
+  
+
+  // Translate placeholders
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    const key = element.dataset.i18nPlaceholder;
+
+    if (translations[lang][key]) {
+      element.placeholder = translations[lang][key];
+    }
+  });
+
+  document.documentElement.lang = lang;
+
+  document.getElementById("langEN").className =
+    lang === "en" ? "btn btn-sm btn-light" : "btn btn-sm btn-outline-light";
+
+  document.getElementById("langTH").className =
+    lang === "th" ? "btn btn-sm btn-light" : "btn btn-sm btn-outline-light";
+}
